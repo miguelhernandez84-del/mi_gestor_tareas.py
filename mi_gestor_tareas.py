@@ -1,5 +1,4 @@
 lista_tareas = []
-pendientes = 0
 
 def obtener_tareas():
     continuar = 's'
@@ -20,12 +19,12 @@ def mostrar_tareas(lista_tareas):
     item = 0
     print("----- LISTADO DE TAREAS -----")
     for tarea in lista_tareas:
-        if (lista_tareas[item]["completada"] == False):
+        if (tarea["completada"] == False):
             item += 1
-            print(f"{item}. {lista_tareas[item-1]['descripcion']} \t[]")
+            print(f"{item}. {tarea['descripcion']} \t[]")
         else:
             item += 1
-            print(f"{item}. {lista_tareas[item-1]['descripcion']} \t[X]")
+            print(f"{item}. {tarea['descripcion']} \t[X]")
 
 def agregar_tarea(lista_tareas, descripcion):
     completada = False
@@ -39,20 +38,17 @@ def marcar_completada(lista_tareas, posicion):
     except IndexError:
         print(">> ¡Error, posición invalida!")
 
-def contar_tareas_pendientes(lista_tareas, indice):
-    global pendientes
-    if indice == len(lista_tareas):
-        pendientes = 0
+def contar_tareas_pendientes(lista_tareas, indice = 0):
+
+    if (indice == len(lista_tareas)):
+        return 0
+
+    if (lista_tareas[indice]["completada"] == False):
+        pendientes = 1
     else:
-        if lista_tareas[indice]["completada"] == False:
-            indice += 1
-            contar_tareas_pendientes(lista_tareas, indice)
-            pendientes += 1
-        else:
-            indice += 1
-            contar_tareas_pendientes(lista_tareas, indice)
+        pendientes = 0
         
-    return pendientes
+    return pendientes + contar_tareas_pendientes(lista_tareas, indice + 1)
 
 def ejecutar_opcion(opcion):
     
@@ -66,7 +62,7 @@ def ejecutar_opcion(opcion):
             posicion = int(input("<< Por favor ingrese la posición a modificar: ")) - 1 
             marcar_completada(lista_tareas, posicion)
         case 4:
-            pendientes = contar_tareas_pendientes(lista_tareas, indice = 0)
+            pendientes = contar_tareas_pendientes(lista_tareas)
             print(f">> Tiene {pendientes} tareas pendientes")
         case 5:
             print(">> Hasta luego...")
