@@ -22,10 +22,10 @@ def mostrar_tareas(lista_tareas):
     for tarea in lista_tareas:
         if (lista_tareas[item]["completada"] == False):
             item += 1
-            print(f"{item}. {lista_tareas[item-1]["descripcion"]} \t[]")
+            print(f"{item}. {lista_tareas[item-1]['descripcion']} \t[]")
         else:
             item += 1
-            print(f"{item}. {lista_tareas[item-1]["descripcion"]} \t[X]")
+            print(f"{item}. {lista_tareas[item-1]['descripcion']} \t[X]")
 
 def agregar_tarea(lista_tareas, descripcion):
     completada = False
@@ -54,35 +54,27 @@ def contar_tareas_pendientes(lista_tareas, indice):
         
     return pendientes
 
-def funcionSeleccionada(opcion):
+def ejecutar_opcion(opcion):
     
     match opcion:
         case 1:
             mostrar_tareas(lista_tareas)
-            inicio()
         case 2:
             descripcion = input("<< Ingrese tarea nueva: ")
             agregar_tarea(lista_tareas, descripcion)
-            inicio()
         case 3:
             posicion = int(input("<< Por favor ingrese la posición a modificar: ")) - 1 
             marcar_completada(lista_tareas, posicion)
-            inicio()
         case 4:
             pendientes = contar_tareas_pendientes(lista_tareas, indice = 0)
             print(f">> Tiene {pendientes} tareas pendientes")
-            inicio()
         case 5:
             print(">> Hasta luego...")
         case _:
             print(">> Por favor seleccione una opción valida.")
-            inicio()
 
 def mostrarMenu():
-    opcion = 1
-    while (opcion != 5):
-
-        print("""
+    print("""
             ****************************************
                               MENÚ
             ****************************************
@@ -94,16 +86,19 @@ def mostrarMenu():
             ****************************************
             """)
     
-        try:
-            opcion = int(input("<< Seleccione una opción: "))
-            break
-        except ValueError:
-            print(">> ¡Error, No ingreso un número!")
-    return opcion
+    try:
+        opcion = int(input("<< Seleccione una opción: "))
+        return opcion
+    except ValueError:
+        print(">> ¡Error, No ingreso un número!")
+        return 0
+    
 
 def inicio():
-    opcion = mostrarMenu()
-    funcionSeleccionada(opcion)
+    opcion = 0
+    while (opcion != 5):
+        opcion = mostrarMenu()
+        ejecutar_opcion(opcion)  
     
 lista_tareas = obtener_tareas()
 inicio()
