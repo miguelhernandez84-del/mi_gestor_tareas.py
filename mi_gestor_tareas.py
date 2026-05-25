@@ -8,7 +8,7 @@ def obtener_tareas():
     Retorna la lista de empleados.
     """
     continuar = 's'
-    while(continuar != 'n'):
+    while (continuar != 'n'):
         
         if (continuar == 's'):
             completada = False
@@ -32,7 +32,7 @@ def mostrar_tareas(lista_tareas):
     for tarea in lista_tareas:
         if (tarea["completada"] == False):
             item += 1
-            print(f"{item}. {tarea['descripcion']} \t[]")
+            print(f"{item}. {tarea['descripcion']} \t[ ]")
         else:
             item += 1
             print(f"{item}. {tarea['descripcion']} \t[X]")
@@ -65,10 +65,8 @@ def marcar_completada(lista_tareas, posicion):
 def contar_tareas_pendientes(lista_tareas, indice = 0):
     """
     Cuenta de forma recursiva cuántas tareas tienen el estado 'completada' en False.
-
     Recibe como argumentos: lista_tareas (list): Lista de tareas a evaluar.
                             indice (int, opcional): Posición actual de la evaluación en la recursión. Por defecto es 0.
-
     Retorna un valor de tipo int con la cantidad total de tareas que quedan pendientes.
     """
 
