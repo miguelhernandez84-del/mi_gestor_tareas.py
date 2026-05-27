@@ -69,10 +69,11 @@ def contar_tareas_pendientes(lista_tareas, indice = 0):
                             indice (int, opcional): Posición actual de la evaluación en la recursión. Por defecto es 0.
     Retorna un valor de tipo int con la cantidad total de tareas que quedan pendientes.
     """
-
+    # CASO BASE
     if (indice == len(lista_tareas)):
         return 0
 
+    # CASO RECURSIVO
     if (lista_tareas[indice]["completada"] == False):
         pendientes = 1
     else:
@@ -81,10 +82,8 @@ def contar_tareas_pendientes(lista_tareas, indice = 0):
     return pendientes + contar_tareas_pendientes(lista_tareas, indice + 1)
 
 def ejecutar_opcion(opcion):
-    
     """
     Evalúa la opción seleccionada en el menú y ejecuta la acción correspondiente.
-
     Recibe como argumento la opcion (int): Número de la opción elegida por el usuario.
     """
     match opcion:
