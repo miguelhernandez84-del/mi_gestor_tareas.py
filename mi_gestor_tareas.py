@@ -46,6 +46,7 @@ def agregar_tarea(lista_tareas, descripcion):
     """
     completada = False
     lista_tareas.append({"descripcion": descripcion, "completada": completada})
+    print("Tarea agregada exitosamente")
     return lista_tareas
 
 def marcar_completada(lista_tareas, posicion):
@@ -103,7 +104,7 @@ def ejecutar_opcion(opcion):
         case _:
             print(">> Por favor seleccione una opción valida.")
 
-def mostrarMenu():
+def mostrar_menu():
     """
     Muestra la interfaz del menú en la consola y captura la opción del usuario.
     Controla errores en caso de que el usuario ingrese texto en lugar de un número.
@@ -136,7 +137,7 @@ def inicio():
     """
     opcion = 0
     while (opcion != 5):
-        opcion = mostrarMenu()
+        opcion = mostrar_menu()
         ejecutar_opcion(opcion)  
     
 
