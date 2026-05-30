@@ -1,8 +1,4 @@
 import menu
-import mostrar_tareas
-import tarea_completada
-import tareas_pendientes
-import agregar_tarea
 import inicializacion_lista
 import seleccion_menu
 
@@ -17,7 +13,7 @@ def inicio():
     opcion = 0
     while (opcion != 5):
         opcion = menu.mostrar_menu()
-        seleccion_menu.ejecutar_opcion(opcion)  
+        seleccion_menu.ejecutar_opcion(lista_tareas, opcion)  
     
 
 # --- Flujo Principal del Programa ---
